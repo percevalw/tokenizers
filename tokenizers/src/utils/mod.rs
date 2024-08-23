@@ -3,7 +3,7 @@ pub(crate) mod cache;
 pub(crate) mod from_pretrained;
 
 #[cfg(all(feature = "fancy-regex", not(feature = "onig")))]
-mod fancy;
+pub mod fancy;
 #[cfg(all(feature = "fancy-regex", not(feature = "onig")))]
 pub use fancy::SysRegex;
 #[cfg(feature = "onig")]
