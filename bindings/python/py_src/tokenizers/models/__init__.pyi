@@ -442,7 +442,7 @@ class WordLevel(Model):
         unk_token (:obj:`str`, `optional`):
             The unknown token to be used by the model.
     """
-    def __init__(self, vocab=None, unk_token=None):
+    def __init__(self, vocab=None, unk_token=None, with_ids=True):
         pass
 
     def __getstate__(self):
