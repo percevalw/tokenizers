@@ -40,7 +40,7 @@ impl PyTrainer {
                 Py::new(py, (PyUnigramTrainer {}, base))?.into_any()
             }
             TrainerWrapper::NoopTrainer(_) => {
-                Py::new(py, (PyNoopTrainer {}, base))?.into_py(py)
+                Py::new(py, (PyNoopTrainer {}, base))?.into_any()
             }
         })
     }

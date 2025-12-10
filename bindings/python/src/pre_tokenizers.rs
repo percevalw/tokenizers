@@ -84,7 +84,7 @@ impl PyPreTokenizer {
                                 .into_any()
                         }
                         PreTokenizerWrapper::EditBoundaries(_) => {
-                            Py::new(py, (PyEditBoundaries {}, base))?.into_py(py)
+                            Py::new(py, (PyEditBoundaries {}, base))?.into_any()
                         }
                         PreTokenizerWrapper::ByteLevel(_) => Py::new(py, (PyByteLevel {}, base))?
                             .into_any(),
@@ -385,10 +385,10 @@ impl PyWhitespaceSplit {
 pub struct PyEditBoundariesBehavior(pub EditBoundariesBehavior);
 
 impl FromPyObject<'_> for PyEditBoundariesBehavior {
-    fn extract(obj: &PyAny) -> PyResult<Self> {
-        let s = obj.extract::<&str>()?;
+    fn extract_bound(obj: &Bound<'_, PyAny>) -> PyResult<Self> {
+        let s = obj.extract::<String>()?;
 
-        Ok(Self(match s {
+        Ok(Self(match s.as_ref() {
             "ensure_space" => Ok(EditBoundariesBehavior::EnsureSpace),
             "strip_space" => Ok(EditBoundariesBehavior::StripSpace),
             "none" => Ok(EditBoundariesBehavior::None),
